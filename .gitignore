@@ -1,11 +1,12 @@
 
 # Playwright
 node_modules/
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
-/playwright/.auth/
-.idea/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+ci-results/
+.idea
 .env
 .env.*
