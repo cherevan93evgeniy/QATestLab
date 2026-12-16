@@ -2,9 +2,9 @@ name: Playwright CI
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -29,3 +29,13 @@ jobs:
 
       - name: Run Playwright tests
         run: npx playwright test
+
+      - name: Upload test artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results
+          path: | 
+           playwright-report/
+           test-results/
+          retention-days: 14
